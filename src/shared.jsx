@@ -179,7 +179,7 @@ export function Faq({ q, a, defaultOpen = false }) {
 
 /** The FGIIT logo (public/fgiit-logo.png). Decorative: the name is always written beside it. */
 export function Logo({ size = 38 }) {
-  return <img src="./fgiit-logo.png" width={size} height={size} alt="" className="logo-mark" />;
+  return <img src="./fgiit-logo.png" width={size} height={size} alt="FGIIT Fitness Academy logo" className="logo-mark" />;
 }
 
 const ICONS = {
