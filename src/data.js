@@ -5,7 +5,7 @@
 
 export const SITE = {
   brand: 'FGIIT Fitness Academy',
-  whatsapp: '', // TODO: WhatsApp number with country code, digits only, e.g. '9198XXXXXXXX'
+  whatsapp: '918866842520',
   phone: '', // TODO
   address: 'INPTA, Near Railway Station, Surat',
   mapsUrl: 'https://maps.google.com/?q=INPTA+Near+Railway+Station+Surat',
