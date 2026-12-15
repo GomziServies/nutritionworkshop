@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://fggroup.in/workshops/nutritionworkshop/sitemap.xml
+Sitemap: https://nutritionrecipes.fggroup.in/sitemap.xml

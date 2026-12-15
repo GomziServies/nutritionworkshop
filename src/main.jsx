@@ -4,10 +4,13 @@ import './shared.css';
 import './styles.css';
 import './premium.css';
 import './site-footer.css';
+import './cookie-consent.css';
 import App from './App.jsx';
+import CookieConsent from './CookieConsent.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App />
+    <CookieConsent pixelId="1502324758502521" />
   </StrictMode>
 );
