@@ -53,9 +53,39 @@ export const SWAPS = [
   { from: 'Maida', to: 'Whole wheat, oats & millet flours', d: 'Healthy food recipes like rotis, chillas and bakes with more fibre and protein, and the texture people actually like.' },
 ];
 
+const PANEER_CHILLA = {
+  name: 'Moong dal chilla with paneer',
+  src: './dishes/paneer-chilla.webp',
+  thumb: './dishes/paneer-chilla-thumb.webp',
+  alt: 'Two golden moong dal chillas filled with paneer, served with mint chutney',
+};
+
+export const DISHES = [
+  {
+    name: 'Grilled chicken & quinoa',
+    src: './poster.jpeg',
+    poster: true,
+    alt: 'Grilled chicken, quinoa and fresh vegetables in a bowl',
+  },
+  PANEER_CHILLA,
+  {
+    name: 'Chana chaat',
+    src: './dishes/chana-chaat.webp',
+    thumb: './dishes/chana-chaat-thumb.webp',
+    alt: 'Chickpea chaat with cucumber, tomato, pomegranate and lime',
+  },
+  {
+    name: 'Mango shrikhand',
+    src: './dishes/mango-shrikhand.webp',
+    thumb: './dishes/mango-shrikhand-thumb.webp',
+    alt: 'Mango shrikhand topped with fresh mango, pistachios and saffron',
+  },
+];
+
 // Illustrative only — every recipe in the e-book comes with a card like this.
 export const SAMPLE_MACROS = {
-  dish: 'Moong dal chilla with paneer',
+  dish: PANEER_CHILLA.name,
+  photo: PANEER_CHILLA.thumb,
   serving: '2 chillas',
   kcal: 320,
   protein: 22,
@@ -69,7 +99,7 @@ export const OUTCOMES = [
   { t: 'Cook healthier Indian food', d: 'Lighter vegetarian and non-vegetarian recipes for everyday meals and snacks.' },
   { t: 'Meal prep in less time', d: 'Plan, cook and portion a week of meals.' },
   { t: 'Recipes for every meal', d: 'Breakfasts, lunches, dinners, snacks, desserts and shakes.' },
-  { t: 'Take 30–50 recipes home', d: 'An e-book of healthy and weight loss recipes with macros for every dish, plus a sample diet plan.' },
+  { t: '10+ live & 40+ e-book recipes', d: 'Learn 10+ recipes cooked live, plus take home a 40+ recipe e-book with macros for every dish and a sample diet plan.' },
 ];
 
 export const CATEGORIES = ['High-protein breakfasts', 'Weight-loss lunch & dinner', 'Healthy snacks', 'Guilt-free desserts', 'Pre & post-workout drinks'];
@@ -91,7 +121,8 @@ export const SCHEDULE = [
 ];
 
 export const INCLUDES = [
-  'Recipe e-book: 30–50 recipes with macros',
+  '10+ healthy recipes cooked live',
+  'Recipe e-book: 40+ recipes with macros',
   'Sample weekly meal plan',
   'FGIIT Certificate of Participation',
   'Access to the batch WhatsApp community',
@@ -116,6 +147,6 @@ export const FAQS = [
   { q: 'Can I pay in parts or as a group?', a: 'Coming as 3 or more? Choose the number of seats when you book and each seat gets 10% off automatically. One payment covers everyone.' },
   { q: 'Can I get a refund?', a: 'No. Workshop fees are non-refundable once your seat is booked.' },
   { q: 'Where is the venue?', a: 'INPTA, Near Railway Station, Surat. The exact address, map and parking details are sent with your ticket.' },
-  { q: 'What types of healthy food recipes will I learn?', a: "You'll learn practical Indian recipes, including healthy breakfast, lunch, dinner, snacks, desserts and shakes." },
-  { q: 'Will I get a diet plan or recipe e-book?', a: "Yes. You'll take home an e-book containing 30–50 healthy and weight loss recipes with macros, along with a sample meal plan." },
+  { q: 'What types of healthy food recipes will I learn?', a: "You'll learn 10+ practical Indian recipes live, including healthy breakfast, lunch, dinner, snacks, desserts and shakes." },
+  { q: 'Will I get a diet plan or recipe e-book?', a: "Yes. You'll take home an e-book containing 40+ healthy and weight loss recipes with macros, along with a sample meal plan." },
 ];

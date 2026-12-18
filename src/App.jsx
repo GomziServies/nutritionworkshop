@@ -1,5 +1,5 @@
-import { useCallback, useState } from 'react';
-import { SITE, WORKSHOP, DIETITIAN, TESTIMONIALS, WORKSHOP_PHOTOS, PROBLEMS, SWAPS, SAMPLE_MACROS, OUTCOMES, CATEGORIES, AUDIENCE, SCHEDULE, INCLUDES, FAQS } from './data.js';
+import { useCallback, useEffect, useState } from 'react';
+import { SITE, WORKSHOP, DIETITIAN, TESTIMONIALS, WORKSHOP_PHOTOS, PROBLEMS, SWAPS, DISHES, SAMPLE_MACROS, OUTCOMES, CATEGORIES, AUDIENCE, SCHEDULE, INCLUDES, FAQS } from './data.js';
 import { useReveal, useOffer, seatLine, formatINR, waLink, pad, Faq, Logo, Icon, MobileBar, TopBar, bookable } from './shared.jsx';
 import RegisterModal from './RegisterModal.jsx';
 import SiteFooter from './SiteFooter.jsx';
@@ -36,6 +36,60 @@ function Squiggle() {
   );
 }
 
+function DishGallery({ offer }) {
+  const [{ active, previous }, setSlide] = useState({ active: 0, previous: null });
+  const [paused, setPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const dish = DISHES[active];
+  const toggleLabel = paused ? 'Play dish slideshow' : 'Pause dish slideshow';
+
+  useEffect(() => {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setPaused(motion.matches);
+    motion.addEventListener('change', update);
+    return () => motion.removeEventListener('change', update);
+  }, []);
+
+  useEffect(() => {
+    if (paused || DISHES.length < 2) return;
+    const timer = window.setInterval(() => {
+      if (document.hidden) return;
+      setSlide(({ active }) => ({ active: (active + 1) % DISHES.length, previous: active }));
+    }, 4000);
+    return () => window.clearInterval(timer);
+  }, [paused]);
+
+  return (
+    <div className="dish-gallery" data-reveal style={{ '--d': 2 }}>
+      <div className="plate-wrap">
+        <svg className="ring-text" viewBox="0 0 400 400" aria-hidden="true">
+          <defs>
+            <path id="ring" d="M200,200 m-182,0 a182,182 0 1,1 364,0 a182,182 0 1,1 -364,0" />
+          </defs>
+          <text>
+            <textPath href="#ring">Healthy • Weight loss • Recipes • Macros on every dish • Live cooking • </textPath>
+          </text>
+        </svg>
+        <button type="button" className="plate" aria-label={toggleLabel} title={toggleLabel} onClick={() => setPaused(!paused)}>
+          {[previous, active].map((index) => {
+            if (index === null) return null;
+            const photo = DISHES[index];
+            return (
+              <span key={photo.src} className="dish-slide" aria-hidden={index !== active} style={{ backgroundImage: photo.thumb && `url(${photo.thumb})` }}>
+                <img className={photo.poster ? 'poster-crop' : undefined} src={photo.src} alt={photo.alt} fetchPriority="high" />
+              </span>
+            );
+          })}
+        </button>
+        <span className="badge b-price">
+          <small>{offer.early ? 'Early bird' : 'Fee'}</small>
+          <b>{formatINR(offer.price)}</b>
+        </span>
+      </div>
+      <p className="script">{dish.name}</p>
+    </div>
+  );
+}
+
 function SwapCard({ s, i }) {
   return (
     <article className="swap" data-reveal style={{ '--d': i }}>
@@ -65,6 +119,7 @@ function MacroCard() {
     <div className="macro-card" data-reveal style={{ '--d': 1 }}>
       <span className="tape" aria-hidden="true" />
       <div className="mc-head">
+        <img src={m.photo} alt="" width="80" height="80" loading="lazy" />
         <span className="script">Recipe card</span>
         <h3>{m.dish}</h3>
         <small>Serving: {m.serving}</small>
@@ -178,27 +233,11 @@ export default function App() {
                   <path d="M4 34 C 14 10, 34 6, 54 14" />
                   <path d="M46 6 L 55 14 L 45 20" />
                 </svg>
-                30–50 recipes to take home!
+                10+ recipes live &amp; 40+ recipe e-book to take home!
               </p>
             </div>
 
-            <div className="plate-wrap" data-reveal style={{ '--d': 2 }}>
-              <svg className="ring-text" viewBox="0 0 400 400" aria-hidden="true">
-                <defs>
-                  <path id="ring" d="M200,200 m-182,0 a182,182 0 1,1 364,0 a182,182 0 1,1 -364,0" />
-                </defs>
-                <text>
-                  <textPath href="#ring">Healthy • Weight loss • Recipes • Macros on every dish • Live cooking • </textPath>
-                </text>
-              </svg>
-              <div className="plate">
-                <img src="./poster.jpeg" alt="Grilled chicken, quinoa and fresh vegetables in a bowl" width="1254" height="1254" fetchPriority="high" />
-              </div>
-              <span className="badge b-price">
-                <small>{offer.early ? 'Early bird' : 'Fee'}</small>
-                <b>{formatINR(offer.price)}</b>
-              </span>
-            </div>
+            <DishGallery offer={offer} />
           </div>
         </section>
 
