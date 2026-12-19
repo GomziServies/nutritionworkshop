@@ -3,7 +3,6 @@ import { SITE, WORKSHOP, DIETITIAN, TESTIMONIALS, WORKSHOP_PHOTOS, PROBLEMS, SWA
 import { useReveal, useOffer, seatLine, formatINR, waLink, pad, Faq, Logo, Icon, MobileBar, TopBar, bookable } from './shared.jsx';
 import RegisterModal from './RegisterModal.jsx';
 import SiteFooter from './SiteFooter.jsx';
-import CertificateCarousel from './CertificateCarousel.jsx';
 
 function Leaf({ className = '' }) {
   return (
@@ -434,13 +433,19 @@ export default function App() {
           <div className="certificate-copy" data-reveal>
             <span className="kicker">FGIIT certification</span>
             <h2 id="certificate-title">A closer look at <span className="script">our Certificates.</span></h2>
-            <p>A glimpse of FGIIT certificate presentations and graduates holding their Diploma in Nutrition certificates.</p>
+            <p>A closer look at a sample FGIIT Healthy &amp; Weight Loss Recipes Workshop Certificate of Participation.</p>
             <p className="certificate-note"><Icon name="cert" size={22} /><span>Your 1-day Healthy Recipes workshop includes an FGIIT Certificate of Participation.</span></p>
           </div>
-          <CertificateCarousel photos={[
-            { src: './nutrition-graduate-1.png', alt: 'An FGIIT graduate seated at a desk holding her Diploma in Nutrition certificate', caption: 'FGIIT Diploma in Nutrition', width: 1500, height: 1500 },
-            { src: './nutrition-graduate-2.png', alt: 'An FGIIT graduate standing in front of gold curtains holding her Diploma in Nutrition certificate', caption: 'FGIIT Diploma in Nutrition', width: 1500, height: 1500 },
-          ]} />
+          <figure className="certificate-preview" data-reveal style={{ '--d': 1 }}>
+            <img
+              src="./nutrition-workshop-certificate.jpg"
+              alt="Sample FGIIT Healthy & Weight Loss Recipes Workshop Certificate of Participation presented to Kartik Bhalodiya"
+              width="3508"
+              height="2480"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
         </section>
 
         {/* PRICE */}

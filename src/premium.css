@@ -213,7 +213,7 @@ body::before {
 }
 .certificate-preview {
   width: 100%;
-  max-width: 640px;
+  max-width: 560px;
   margin: 0;
   padding: 12px;
   justify-self: center;
@@ -230,6 +230,7 @@ body::before {
   display: block;
   width: 100%;
   height: auto;
+  object-fit: contain;
   border-radius: 6px;
 }
 .certificate-preview figcaption {
