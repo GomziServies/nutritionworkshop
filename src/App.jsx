@@ -3,6 +3,7 @@ import { SITE, WORKSHOP, DIETITIAN, TESTIMONIALS, WORKSHOP_PHOTOS, PROBLEMS, SWA
 import { useReveal, useOffer, seatLine, formatINR, waLink, pad, Faq, Logo, Icon, MobileBar, TopBar, bookable } from './shared.jsx';
 import RegisterModal from './RegisterModal.jsx';
 import SiteFooter from './SiteFooter.jsx';
+import BookSlotPopup from './BookSlotPopup.jsx';
 
 function Leaf({ className = '' }) {
   return (
@@ -568,6 +569,14 @@ export default function App() {
 
       <MobileBar offer={offer} onRegister={register} />
       <RegisterModal open={open} onClose={close} offer={offer} initialPackage={pkg} />
+      <BookSlotPopup
+        offer={offer}
+        onBook={register}
+        paused={open}
+        image="./dishes/paneer-chilla.webp"
+        imageAlt="Golden moong dal chillas filled with paneer served with mint chutney"
+        imagePosition="50% 50%"
+      />
     </>
   );
 }
