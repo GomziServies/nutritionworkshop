@@ -18,7 +18,7 @@ function saveChoice(choice) {
 }
 
 function enableMetaPixel(pixelId) {
-  if (!pixelId || window.__fgiitMetaPixelLoaded === pixelId) return;
+  if (!pixelId || window.fbq || window.__fgiitMetaPixelLoaded === pixelId) return;
   const f = window;
   if (!f.fbq) {
     const n = function (...args) {
