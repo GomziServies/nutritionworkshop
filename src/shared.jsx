@@ -72,18 +72,35 @@ export function useOffer() {
     const controller = new AbortController();
     request.current = controller;
     setRefreshing(true);
-    const timeout = setTimeout(() => controller.abort(), 10000);
+    let timedOut = false;
+    const timeout = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, 10000);
     try {
       const response = await fetch(`${BOOKING_API}/availability`, { cache: 'no-store', signal: controller.signal });
-      if (!response.ok) throw new Error('Could not load workshop dates. Please try again.');
-      const json = await response.json();
-      if (!Array.isArray(json.data?.workshops?.[WORKSHOP.slug]?.batches)) throw new Error('Could not load workshop dates. Please try again.');
+      if (!response.ok) {
+        const statusLabel = [response.status, response.statusText].filter(Boolean).join(' ');
+        throw new Error(`Server error (HTTP ${statusLabel}).`);
+      }
+      let json;
+      try {
+        json = await response.json();
+      } catch {
+        throw new Error('Invalid response received from server.');
+      }
+      if (!Array.isArray(json.data?.workshops?.[WORKSHOP.slug]?.batches)) {
+        throw new Error('Unexpected server response: workshop schedule is unavailable.');
+      }
       if (request.current !== controller) return null;
       setAvailability(json.data);
       setAvailabilityError('');
       return json.data;
-    } catch {
-      if (request.current === controller) setAvailabilityError('Could not load workshop dates. Please try again.');
+    } catch (err) {
+      if (request.current === controller && (!controller.signal.aborted || timedOut)) {
+        const isNetworkError = timedOut || err?.name === 'TypeError' || /failed to fetch|network|load failed/i.test(err?.message || '');
+        setAvailabilityError(isNetworkError ? '503 Service Unavailable' : (err?.message || '503 Service Unavailable'));
+      }
       return null;
     } finally {
       clearTimeout(timeout);
@@ -263,8 +280,8 @@ export function MobileBar({ offer, onRegister }) {
   return (
     <div className="mbar" role="region" aria-label="Quick register">
       <button className="mbar-cta" onClick={onRegister}>
-        <span>{offer.soldOut ? 'Join waitlist' : 'Register now'}</span>
-        <strong>{formatINR(offer.price)}</strong>
+        <span>{!offer.batch?.date ? 'Check dates' : offer.soldOut ? 'Join waitlist' : 'Register now'}</span>
+        {offer.batch?.date && <strong>{formatINR(offer.price)}</strong>}
       </button>
       <a className="mbar-wa" href={waLink()} target="_blank" rel="noreferrer" aria-label="Ask on WhatsApp">
         <Icon name="chat" size={22} />
