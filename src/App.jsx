@@ -204,7 +204,7 @@ export default function App() {
             <div className="hero-copy">
               <p className="sticker-row" data-reveal>
                 <span className="pill">1-day workshop</span>
-                <span className="pill pill-line">{WORKSHOP.hours} hrs · Surat</span>
+                <span className="pill pill-line">{WORKSHOP.hours} hrs · Live Online</span>
                 <span className="pill pill-line">Veg &amp; Non-veg</span>
               </p>
               <h1 data-reveal style={{ '--d': 1 }}>
@@ -247,7 +247,7 @@ export default function App() {
           {[
             ['calendar', 'Date', offer.dateLabel],
             ['clock', 'Time', WORKSHOP.timeLabel],
-            ['pin', 'Venue', SITE.address],
+            ['pin', 'Mode', SITE.address],
             ['users', 'Batch', `${offer.seatsTotal} seats`],
             ['rupee', 'Fee', formatINR(offer.full)],
           ].map(([ic, k, v], i) => (

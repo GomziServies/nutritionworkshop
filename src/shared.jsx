@@ -173,7 +173,7 @@ export const seatLine = (o) => {
   if (!o.upcoming.length) return 'New workshop dates will be announced soon.';
   if (o.soldOut) return 'This batch is full. Join the waitlist.';
   return o.seatsTaken > 0
-    ? `Only ${o.seatsLeft} of ${o.seatsTotal} seats left`
+    ? `Only ${o.seatsLeft} ${o.seatsLeft === 1 ? 'seat' : 'seats'} left`
     : `Only ${o.seatsTotal} seats per batch`;
 };
 
